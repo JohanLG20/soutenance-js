@@ -101,7 +101,8 @@
     <script src="js/tools.js"></script>
     <script type="text/javascript">
 
-        function generateAndOrder(order) {
+        // Launched on click of the button
+        function generateAndOrder() {
             let size = parseInt(document.getElementById("longueur").value)
             let lowerNumber = parseInt(document.getElementById("borne-inf").value)
             let highestNumber = parseInt(document.getElementById("borne-sup").value)
@@ -131,7 +132,7 @@
             Return : A new array sorted in ascending order
         */
 
-        function sortArray(arr, order) {
+        function sortArray(arr) {
             let array = [...arr]
             let isSorted = false
             let arraySize = array.length
@@ -141,33 +142,20 @@
                 isSorted = true
 
                 for (let i = 1; i < arraySize; i++) {
-                    if (order === 1) {
-                        if (array[i] < array[i - 1]) {
-                            isSorted = false
-                            let tempVal = array[i]
-                            array[i] = array[i - 1]
-                            array[i - 1] = tempVal
-                        }
+                    if (array[i] < array[i + order]) {
+                        isSorted = false
+                        let tempVal = array[i]
+                        array[i] = array[i + order]
+                        array[i + order] = tempVal
                     }
-                    else{
-                        if (array[i] > array[i - 1]) {
-                            isSorted = false
-                            let tempVal = array[i]
-                            array[i] = array[i - 1]
-                            array[i - 1] = tempVal
-                        }
-                    }
-
                 }
 
-            }
+            } 
+            
             return array
 
         }
-
-        function createNewArrayAndSort(array) {
-
-        }
+        
 
 
 
