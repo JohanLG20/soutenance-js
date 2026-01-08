@@ -86,11 +86,8 @@
             <input type="number" id="longueur" placeholder="Longueur du tableau">
             <input type="number" id="borne-inf" placeholder="Borne inférieure">
             <input type="number" id="borne-sup" placeholder="Borne supérieure">
-            <button type="button" class="btn btn-primary" onclick="generateAndOrder(1)">
-                Générer et ordonner croissant
-            </button>
-            <button type="button" class="btn btn-primary" onclick="generateAndOrder(-1)">
-                Générer et ordonner décroissant
+            <button type="button" class="btn btn-primary" onclick="generateAndOrder()">
+                Générer et ordonner
             </button>
         </div>
     </div>
@@ -110,7 +107,7 @@
             if (size > 0 && !Number.isNaN(lowerNumber) && !Number.isNaN(highestNumber)) {
                 if (lowerNumber < highestNumber) {
                     let arrayToOrder = randomArrayOfIntFromInterval(size, lowerNumber, highestNumber)
-                    let sortedArray = sortArray(arrayToOrder, order)
+                    let sortedArray = sortArray(arrayToOrder)
                     console.log(arrayToOrder)
                     displayArray(sortedArray)
                 }
@@ -142,11 +139,11 @@
                 isSorted = true
 
                 for (let i = 1; i < arraySize; i++) {
-                    if (array[i] < array[i + order]) {
+                    if (array[i] < array[i - 1]) {
                         isSorted = false
                         let tempVal = array[i]
-                        array[i] = array[i + order]
-                        array[i + order] = tempVal
+                        array[i] = array[i - 1]
+                        array[i - 1] = tempVal
                     }
                 }
 
