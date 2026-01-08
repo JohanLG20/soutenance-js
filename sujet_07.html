@@ -86,8 +86,11 @@
             <input type="number" id="longueur" placeholder="Longueur du tableau">
             <input type="number" id="borne-inf" placeholder="Borne inférieure">
             <input type="number" id="borne-sup" placeholder="Borne supérieure">
-            <button type="button" class="btn btn-primary" onclick="generateAndOrder()">
-                Générer et ordonner
+            <button type="button" class="btn btn-primary" onclick="generateAndOrder(1)">
+                Générer et ordonner croissant
+            </button>
+            <button type="button" class="btn btn-primary" onclick="generateAndOrder(-1)">
+                Générer et ordonner décroissant
             </button>
         </div>
     </div>
@@ -99,16 +102,15 @@
     <script type="text/javascript">
 
         // Launched on click of the button
-        function generateAndOrder() {
+        function generateAndOrder(order) {
             let size = parseInt(document.getElementById("longueur").value)
             let lowerNumber = parseInt(document.getElementById("borne-inf").value)
             let highestNumber = parseInt(document.getElementById("borne-sup").value)
 
-            if (size > 0 && !Number.isNaN(lowerNumber) && !Number.isNaN(highestNumber)) {
+            if (size > 1 && !Number.isNaN(lowerNumber) && !Number.isNaN(highestNumber)) {
                 if (lowerNumber < highestNumber) {
                     let arrayToOrder = randomArrayOfIntFromInterval(size, lowerNumber, highestNumber)
-                    let sortedArray = sortArray(arrayToOrder)
-                    console.log(arrayToOrder)
+                    let sortedArray = sortArray(arrayToOrder, order)
                     displayArray(sortedArray)
                 }
                 else {
@@ -117,42 +119,56 @@
 
             }
             else {
-                alert("Veuillez remplir tout les champs avec des nombres. La taille doit forcément être positive.")
+                alert("Veuillez remplir tout les champs avec des nombres. La taille doit être un entier positif supérieur à 1.")
             }
 
 
         }
 
         /*
-            Return a new array sorted in ascending order
+            Return a new array sorted in the given order
             Parameter : - array : The array we want to sort
+                        - order : 1 is ascending and -1 is descending
             Return : A new array sorted in ascending order
         */
 
-        function sortArray(arr) {
+        function sortArray(arr, order) {
             let array = [...arr]
             let isSorted = false
-            let arraySize = array.length
 
-            while (!isSorted) {
-                //We assume the array is sorted until proven wrong
-                isSorted = true
+            let initialValue = order === 1 ? 0 : 1
+            let maxLengthTested = order === 1 ? array.length - 1 : array.length
+                while (!isSorted) {
+                    //We assume the array is sorted until proven wrong
+                    isSorted = true
 
-                for (let i = 1; i < arraySize; i++) {
-                    if (array[i] < array[i - 1]) {
-                        isSorted = false
-                        let tempVal = array[i]
-                        array[i] = array[i - 1]
-                        array[i - 1] = tempVal
+                    for (let i = initialValue; i < maxLengthTested; i++) {
+                        if (array[i] > array[i + order]) {
+                            isSorted = false
+                            permuteIndexes(array, i, i + order)
+                        }
                     }
+
                 }
 
-            } 
-            
+
             return array
 
         }
-        
+
+        /*
+            Function that permutes two given index index in a given array. The permutation is done the array.
+            Parameter:  - array : The array where we want the permutations to occur
+                        - index1: The first index for the permutation
+                        - index2 : The second index for the permutation
+        */
+        function permuteIndexes(array, index1, index2) {
+            let tempVal = array[index1]
+            array[index1] = array[index2]
+            array[index2] = tempVal
+
+        }
+
 
 
 
